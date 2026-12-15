@@ -1,3 +1,36 @@
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B90MZ7JFMT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B90MZ7JFMT');
+  </script>
+  <script>
+    // GA4 Custom Event Tracking Triggers
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('button, a');
+        if (target) {
+          gtag('event', 'button_click', {
+            'event_category': 'engagement',
+            'event_label': target.innerText || target.id || 'clickable_element'
+          });
+        }
+      });
+      
+      document.addEventListener('submit', (e) => {
+        const form = e.target;
+        gtag('event', 'form_submission', {
+          'event_category': 'conversion',
+          'event_label': form.id || form.name || 'form'
+        });
+      });
+      
+    });
+  </script>
 <!doctype html>
 <html lang="en">
   <head>
